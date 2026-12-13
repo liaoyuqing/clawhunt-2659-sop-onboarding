@@ -1,0 +1,44 @@
+$ python -m pytest -v tests/test_docs.py
+EXIT=0
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- E:\AI接单\Clawhunt-4\delivery\work\2659\.venv\Scripts\python.exe
+rootdir: E:\AI接单\Clawhunt-4\delivery\work\2659
+configfile: pytest.ini
+collecting ... collected 33 items
+
+tests/test_docs.py::test_ac1_exception_count_at_least_five PASSED        [  3%]
+tests/test_docs.py::test_ac1_every_exception_has_three_or_more_steps PASSED [  6%]
+tests/test_docs.py::test_ac1_every_exception_has_owner_role PASSED       [  9%]
+tests/test_docs.py::test_ac1_owner_is_a_position_not_a_person PASSED     [ 12%]
+tests/test_docs.py::test_ac1_required_scenario_present[\u8054\u7cfb\u4eba\u4e2d\u9014\u66f4\u6362] PASSED [ 15%]
+tests/test_docs.py::test_ac1_required_scenario_present[\u4f01\u4e1a\u5ef6\u8fdf\u5165\u9a7b] PASSED [ 18%]
+tests/test_docs.py::test_ac1_required_scenario_present[\u8d44\u6599\u4e0d\u5168] PASSED [ 21%]
+tests/test_docs.py::test_ac1_required_scenario_present[\u62d2\u7edd\u80fd\u529b\u5361\u5171\u5efa] PASSED [ 24%]
+tests/test_docs.py::test_ac1_required_scenario_present[\u8054\u7cfb\u4e0d\u4e0a] PASSED [ 27%]
+tests/test_docs.py::test_ac2_exactly_four_metrics PASSED                 [ 30%]
+tests/test_docs.py::test_ac2_metric_names_match_requirement PASSED       [ 33%]
+tests/test_docs.py::test_ac2_every_metric_has_numerator_and_denominator PASSED [ 36%]
+tests/test_docs.py::test_ac2_every_metric_has_timepoint_and_exclusions PASSED [ 39%]
+tests/test_docs.py::test_ac2_sample_recomputes_to_documented_values PASSED [ 42%]
+tests/test_docs.py::test_ac3_codename_whitelist_accepts_valid[\u793a\u4f8b\u4f01\u4e1a\u7532] PASSED [ 45%]
+tests/test_docs.py::test_ac3_codename_whitelist_accepts_valid[\u793a\u4f8b\u4f01\u4e1a\u4e19-\u65e7] PASSED [ 48%]
+tests/test_docs.py::test_ac3_codename_whitelist_accepts_valid[\u7ad9\u70b9\u7532] PASSED [ 51%]
+tests/test_docs.py::test_ac3_codename_whitelist_accepts_valid[\u4e1a\u52a1\u5458 A] PASSED [ 54%]
+tests/test_docs.py::test_ac3_codename_whitelist_accepts_valid[\u4e1a\u52a1\u5458B] PASSED [ 57%]
+tests/test_docs.py::test_ac3_codename_whitelist_rejects_invalid[\u793a\u4f8b\u4f01\u4e1a\u4e00\u53f7] PASSED [ 60%]
+tests/test_docs.py::test_ac3_codename_whitelist_rejects_invalid[\u793a\u4f8b\u67d0\u67d0\u79d1\u6280\u6709\u9650\u516c\u53f8] PASSED [ 63%]
+tests/test_docs.py::test_ac3_codename_whitelist_rejects_invalid[\u7ad9\u70b9\u4e00] PASSED [ 66%]
+tests/test_docs.py::test_ac3_codename_whitelist_rejects_invalid[\u4e1a\u52a1\u5458\u5f20\u4e09] PASSED [ 69%]
+tests/test_docs.py::test_ac3_codename_whitelist_rejects_invalid[\u534e\u5174\u5b9e\u4e1a] PASSED [ 72%]
+tests/test_docs.py::test_ac3_repo_docs_contain_no_real_company_name PASSED [ 75%]
+tests/test_docs.py::test_ac3_repo_docs_contain_no_personal_contact PASSED [ 78%]
+tests/test_docs.py::test_ac3_all_member_names_are_codenames PASSED       [ 81%]
+tests/test_docs.py::test_checker_passes_on_repo PASSED                   [ 84%]
+tests/test_docs.py::test_negative_missing_owner_turns_red PASSED         [ 87%]
+tests/test_docs.py::test_negative_wrong_denominator_turns_red PASSED     [ 90%]
+tests/test_docs.py::test_negative_metric_without_numerator_turns_red PASSED [ 93%]
+tests/test_docs.py::test_negative_real_company_name_turns_red PASSED     [ 96%]
+tests/test_docs.py::test_negative_too_few_exceptions_turns_red PASSED    [100%]
+
+============================= 33 passed in 2.28s ==============================

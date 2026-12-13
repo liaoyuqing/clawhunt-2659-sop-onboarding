@@ -1,0 +1,17 @@
+$ python tools/check_metrics.py
+EXIT=0
+
+- exceptions=6
+- scenarios_present=5 of 5
+- with_steps=6
+- with_owner=6
+- owner_is_role=4
+- metrics=4
+- metric_names_ok=4
+- numer_denom=4
+- axes_complete=4 of 4
+- sample_recomputed=4
+- fictional_company_names=0 hits
+- fictional_codenames=20
+
+OK exceptions=6 with_steps=6 with_owner=6 metrics=4 numer_denom=4 sample_recomputed=4 fictional=1

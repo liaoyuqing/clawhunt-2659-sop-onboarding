@@ -1,0 +1,7 @@
+$ python tools/md_to_docx.py
+EXIT=0
+
+WROTE sop-tables.docx tables=7 paragraphs=24
+
+BEFORE_BYTES=41887
+AFTER_BYTES=41887
