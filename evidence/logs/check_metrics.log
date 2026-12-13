@@ -12,6 +12,6 @@ EXIT=0
 - axes_complete=4 of 4
 - sample_recomputed=4
 - fictional_company_names=0 hits
-- fictional_codenames=10
+- fictional_codenames=19
 
 OK exceptions=6 with_steps=6 with_owner=6 metrics=4 numer_denom=4 sample_recomputed=4 fictional=1

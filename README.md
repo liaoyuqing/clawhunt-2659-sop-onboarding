@@ -21,6 +21,20 @@
 | docs/checks/ac-states.log | 机器可读证据日志（AC / 状态项 / 期望值 / 实测值 / 证据文件） | — |
 | evidence/ | 实跑日志与 Word 渲染截图 | — |
 
+## 仓库与匿名可读
+
+仓库地址：https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding（公开仓库，匿名可读）。
+
+| 入口 | 匿名访问实测 |
+|---|---|
+| 仓库首页 | 200（261485 字节） |
+| README.md | 200（243145 字节） |
+| docs/sop-exceptions.md | 200（208530 字节） |
+| docs/sop-metrics.md | 200（202951 字节） |
+| docs/checks/ac-states.log | 200（181222 字节） |
+
+实测方式：无 token、无浏览器登录态直接请求（Invoke-WebRequest 默认 UA），明细见 docs/checks/anon-check.log。
+
 ## 依赖与运行环境
 
 - **运行依赖**：Python 3.11+；Word 导出需要 `python-docx`；测试需要 `pytest`。
