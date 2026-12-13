@@ -1,0 +1,29 @@
+# 依赖与虚拟环境
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 本机缓存与临时文件
+.cache/
+*.tmp
+*~
+uv.lock
+
+# 密钥与本地配置（绝不入库）
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+
+# 订单内部资料与本地验证副本（不入公开仓库）
+REQUIREMENT.md
+session-id.txt
+clean/
+HANDOFF.md
+REVIEW.md
+BLOCKER.md
+*.problem.json
