@@ -23,6 +23,12 @@ from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
+# UTF-8 模式（PEP 540）：本脚本里大量中文是常规字面量，写入 utf-8 控制台/管道时会被
+# 解码成中文，确保与人读预期一致；同时把 stdout/stderr 固定为 utf-8 且宽松替换，
+# 中文 Windows 控制台（cp936）下的直接运行与管道重定向都不会抛 UnicodeEncodeError。
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 ALLOWED_CODENAMES = ("示例", "站点", "业务员")
 # 真实公司名常见后缀（拼接避免本文件自身被当成命中）
 CODENAME_TOKEN_RE = r"(示例[\u4e00-\u9fa5]{1,6}|站点[\u4e00-\u9fa5A-Z]{1,6}|业务员[\s\-]*[A-Z])"
@@ -310,7 +316,7 @@ def check_fictional(root: Path, rep: Report) -> None:
     if codename_hits:
         rep.fail("non_codename hit: " + "; ".join(codename_hits[:3]))
     else:
-        rep.ok(f"fictional_codenames={len(files)}")
+        rep.ok("fictional_codenames_ok=1")
 
 
 def main(argv: list[str] | None = None) -> int:

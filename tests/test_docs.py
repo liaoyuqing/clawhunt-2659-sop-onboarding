@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -207,11 +208,17 @@ def test_ac3_all_member_names_are_codenames():
 
 # ---------------------------------------------------------------- 正向：校验脚本整体
 def run_checker(root_dir: Path) -> subprocess.CompletedProcess:
+    # 子进程显式要求 utf-8 输出：中文 Windows 默认 cp936，父进程按 utf-8 解码会失败
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     return subprocess.run(
         [sys.executable, str(ROOT / "tools" / "check_metrics.py"), "--root", str(root_dir)],
         capture_output=True,
         text=True,
         encoding="utf-8",
+        errors="replace",
+        env=env,
     )
 
 

@@ -51,6 +51,9 @@ uv pip install --python .venv\Scripts\python.exe python-docx pytest
 
 ## 运行与逐条测试
 
+> 以下命令在**默认环境**即可直接跑通：中文 Windows 下控制台编码为 cp936，而 `tools/check_metrics.py` 自身把输出强制为 utf-8，`tests/test_docs.py` 调用子进程时也显式传 `PYTHONIOENCODING=utf-8` 并按 utf-8 解码，两端编码一致，**不需要预设任何环境变量**。
+> 若自行改动脚本导致输出乱码，可临时指定编码：PowerShell 用 `$env:PYTHONIOENCODING="utf-8"`，cmd 用 `set PYTHONIOENCODING=utf-8`（脚本已内置强制 utf-8，正常情况无需这一步）。
+
 ### 1) 校验脚本（AC1 / AC2 / AC3 一次性断言）
 
 ```powershell
@@ -71,7 +74,7 @@ python tools/check_metrics.py
 - axes_complete=4
 - sample_recomputed=4
 - fictional_company_names=0 hits
-- fictional_codenames=20
+- fictional_codenames_ok=1
 
 OK exceptions=6 with_steps=6 with_owner=6 metrics=4 numer_denom=4 sample_recomputed=4 fictional=1
 ```
@@ -102,7 +105,7 @@ python tools/md_to_docx.py
 |---|---|---|---|---|
 | AC1 | 例外情形不少于 5 种，每种写明处理步骤与责任人 | docs/sop-exceptions.md 表一 + 表二 | `python tools/check_metrics.py` | `exceptions=6 with_steps=6 with_owner=6` 且 `scenarios_present=5 of 5` |
 | AC2 | 效果指标 4 个，口径写明分子分母 | docs/sop-metrics.md 表一 | `python tools/check_metrics.py` | `metrics=4 numer_denom=4 axes_complete=4 sample_recomputed=4` |
-| AC3 | 全部使用虚构示例 | 全仓库 | `python tools/check_metrics.py` + `pytest -q tests/test_docs.py` | `fictional_company_names=0 hits`，`33 passed` |
+| AC3 | 全部使用虚构示例 | 全仓库 | `python tools/check_metrics.py` + `python -m pytest -q tests/test_docs.py` | `fictional_company_names=0 hits`、`fictional_codenames_ok=1`，`33 passed` |
 
 ## 反向验证（故意改坏必须变红）
 

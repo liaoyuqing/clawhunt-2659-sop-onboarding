@@ -25,5 +25,7 @@ session-id.txt
 clean/
 HANDOFF.md
 REVIEW.md
+REVIEW-ROUND-*.log
+REVIEW-ROUND-*.md
 BLOCKER.md
 *.problem.json
