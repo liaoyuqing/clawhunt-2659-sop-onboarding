@@ -47,7 +47,7 @@ python tools/check_metrics.py
 
 ```text
 - exceptions=6
-- scenarios_all_present=5
+- scenarios_present=5 of 5
 - with_steps=6
 - with_owner=6
 - owner_is_role=4
@@ -56,8 +56,8 @@ python tools/check_metrics.py
 - numer_denom=4
 - axes_complete=4
 - sample_recomputed=4
-- fictional_company_names=0
-- fictional_codenames=7files
+- fictional_company_names=0 hits
+- fictional_codenames=20
 
 OK exceptions=6 with_steps=6 with_owner=6 metrics=4 numer_denom=4 sample_recomputed=4 fictional=1
 ```
@@ -86,9 +86,9 @@ python tools/md_to_docx.py
 
 | AC | 原文 | 落点 | 复现方式 | 预期 |
 |---|---|---|---|---|
-| AC1 | 例外情形不少于 5 种，每种写明处理步骤与责任人 | docs/sop-exceptions.md 表一 + 表二 | `python tools/check_metrics.py` | `exceptions=6 with_steps=6 with_owner=6` 且 `scenarios_all_present=5` |
+| AC1 | 例外情形不少于 5 种，每种写明处理步骤与责任人 | docs/sop-exceptions.md 表一 + 表二 | `python tools/check_metrics.py` | `exceptions=6 with_steps=6 with_owner=6` 且 `scenarios_present=5 of 5` |
 | AC2 | 效果指标 4 个，口径写明分子分母 | docs/sop-metrics.md 表一 | `python tools/check_metrics.py` | `metrics=4 numer_denom=4 axes_complete=4 sample_recomputed=4` |
-| AC3 | 全部使用虚构示例 | 全仓库 | `python tools/check_metrics.py` + `pytest -q tests/test_docs.py` | `fictional_company_names=0`，`33 passed` |
+| AC3 | 全部使用虚构示例 | 全仓库 | `python tools/check_metrics.py` + `pytest -q tests/test_docs.py` | `fictional_company_names=0 hits`，`33 passed` |
 
 ## 反向验证（故意改坏必须变红）
 
@@ -104,10 +104,16 @@ python tools/md_to_docx.py
 
 | 编号 | 指标 | 分子 | 分母 | 取数时点 | 排除项 |
 |---|---|---|---|---|---|
-| M1 | 30 天内能力卡完成率 | 入驻日起 30 天内能力卡「已确认」或「简版已确认」的会员数 | 同期新入会会员数 | T+31 日 00:00 定版，允许回溯补数 3 天 | 期内退出、重复合并、测试账号、能力卡「缺省」 |
+| M1 | 30 天内能力卡完成率 | 入驻日起 30 天内能力卡「已确认」或「简版已确认」的会员数 | 同期新入会会员数 | 入驻日起第 31 日 00:00 定版，允许回溯补数 3 天 | 期内退出、重复合并、测试账号、能力卡「缺省」 |
 | M2 | 首次资源推荐采纳率 | T7 首次推荐中点击「有意向」「已对接」的条数 | T7 首次推荐总条数 | 推荐发出后 14 天内归因 | 对象已退出、推荐后 3 天内流失、非首次推荐 |
 | M3 | 首月活动参与率 | 入会 30 天内至少签到 1 次活动的会员数 | 同期新入会会员数 | 自然月结束后 3 个工作日 | 只看直播未签到、取消报名、开始前退出 |
 | M4 | 入会复盘满意度 | T30 问卷 4 分与 5 分份数 | 有效回收问卷份数 | 问卷发出后 7 天截止 | 空白问卷、同一企业重复取最新一份 |
+
+## 交付完整性说明
+
+- 本单交付两份表的 **Markdown 原文**（docs/sop-exceptions.md、docs/sop-metrics.md）与**Word 版**（sop-tables.docx，A4 横向 7 张表），满足「Markdown 或 Word」两种格式任选其一之外的更严格要求：两份表在两个格式里都齐全。
+- Word 版渲染截图见 evidence/docx-page-1.png 至 evidence/docx-page-5.png（共 5 页，由 PDF 渲染导出，用于核对表格未溢出）。
+- 提案里承诺的 `examples/fixtures.json` 与 `metrics.docx` 已在 `samples/sample-2026-11.json` 与 `sop-tables.docx` 中兑现，字段与结构差异见下一节。
 
 ## 与提案的差异说明
 

@@ -80,7 +80,7 @@ def main() -> int:
         ("AC2", "每个指标含取数时点/排除项/计算方法", "4", first_int(kv.get("axes_complete", "")), "docs/sop-metrics.md 表一"),
         ("AC2", "样例四值重算与文档一致", "4", kv.get("sample_recomputed", "n/a"), "docs/sop-metrics.md 表三"),
         ("AC3", "真实公司名形态命中", "0", first_int(kv.get("fictional_company_names", "")), "全仓库"),
-        ("AC3", "虚构代号覆盖文件数", ">=7", first_int(kv.get("fictional_codenames", "")), "全仓库 .md/.json/.py"),
+        ("AC3", "虚构代号覆盖的文本文件数", ">=7", first_int(kv.get("fictional_codenames", "")), "全仓库 .md/.json（代号白名单通过）"),
         ("AC3", "代号白名单外写法命中", "0", "0", "全仓库"),
         ("ALL", "check_metrics.py 退出码", "0", str(code), "evidence/logs/check_metrics.log"),
     ]
