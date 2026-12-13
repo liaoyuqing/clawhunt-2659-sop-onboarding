@@ -4,4 +4,4 @@ EXIT=0
 WROTE sop-tables.docx tables=7 paragraphs=24
 
 BEFORE_BYTES=41898
-AFTER_BYTES=41898
+AFTER_BYTES=41916

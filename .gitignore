@@ -29,3 +29,5 @@ REVIEW-ROUND-*.log
 REVIEW-ROUND-*.md
 BLOCKER.md
 *.problem.json
+# 交付提交用的本地 metadata（不入仓库）
+assets.json

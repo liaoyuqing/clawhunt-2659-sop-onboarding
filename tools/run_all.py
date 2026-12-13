@@ -131,6 +131,13 @@ def main() -> int:
     ok = code == 0 and code2 == 0 and code3 == 0
     print()
     print(f"RUN_ALL {'OK' if ok else 'FAIL'} checks_exit={code} pytest_exit={code2} docx_exit={code3} rows={len(rows)}")
+    (LOGS / "run_all.log").write_text(
+        "$ python tools/run_all.py\n"
+        + "\n".join(lines) + "\n\n"
+        + f"RUN_ALL {'OK' if ok else 'FAIL'} checks_exit={code} pytest_exit={code2} docx_exit={code3} rows={len(rows)}\n",
+        encoding="utf-8",
+        newline="",
+    )
     return 0 if ok else 1
 
 

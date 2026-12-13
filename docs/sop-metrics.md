@@ -29,7 +29,7 @@
 | M3 | 24 | 37 | 64.9% | 首月至少签到 1 次的会员 24 家 |
 | M4 | 26 | 31 | 83.9% | 问卷回收 31 份，其中 4–5 分 26 份 |
 
-复算由 tools/check_metrics.py 真跑完成，四值逐位与上表比对，任一不等即退出 1；复算日志见 evidence/logs/metrics-recompute.log。
+复算由 tools/check_metrics.py 真跑完成，四值逐位与上表比对，任一不等即退出 1；复算输出见 evidence/logs/check_metrics.log（末行 sample_recomputed=4）。
 
 ## 表四 · 排斥关系与定版规则
 
