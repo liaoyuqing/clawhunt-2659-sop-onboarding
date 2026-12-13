@@ -1,14 +1,14 @@
 # 匿名访问实测（无 token、无浏览器登录态，Invoke-WebRequest 默认 UA）
-# 时间：2026-12-13T11:10:00+08:00（对最终提交 782df75 之后的仓库状态复测）
+# 时间：2026-12-13T11:13:18+08:00（对已发布的最终提交复测）
 # 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
 
 ALL | 仓库页匿名可读 | 200 | 200（264403 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding
-ALL | README.md 匿名可读 | 200 | 200（249078 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/README.md
-ALL | docs/sop-exceptions.md 匿名可读 | 200 | 200（208471 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/sop-exceptions.md
+ALL | README.md 匿名可读 | 200 | 200（249075 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/README.md
+ALL | docs/sop-exceptions.md 匿名可读 | 200 | 200（208462 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/sop-exceptions.md
 ALL | docs/sop-metrics.md 匿名可读 | 200 | 200（202892 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/sop-metrics.md
 ALL | docs/checks/ac-states.log 匿名可读 | 200 | 200（181250 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/checks/ac-states.log
-ALL | docs/checks/anon-check.log 匿名可读 | 200 | 200（178705 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/checks/anon-check.log
+ALL | docs/checks/anon-check.log 匿名可读 | 200 | 200（179544 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/checks/anon-check.log
 ALL | sop-tables.docx 匿名可读 | 200 | 200（166418 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/sop-tables.docx
 ALL | 源码 tar.gz 匿名可下载 | 200 | 200 | codeload tar.gz refs/heads/main
-ALL | 仓库可见性 | public | private=false / visibility=public | api.github.com/repos/liaoyuqing/clawhunt-2659-sop-onboarding
-ALL | 队列匿名校验 | anon_ok=true | anon_ok=true | repo-queue 请求 rq-mxl9hyws-dpvxk7（created=false，commit 782df75）
+ALL | 仓库可见性 | public | visibility=public，private=false | api.github.com/repos/liaoyuqing/clawhunt-2659-sop-onboarding
+ALL | 队列匿名校验 | anon_ok=true | anon_ok=true | repo-queue 请求 rq-mxl9p3fd-1hi336（created=false）
