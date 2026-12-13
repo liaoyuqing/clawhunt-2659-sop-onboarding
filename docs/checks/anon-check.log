@@ -1,14 +1,11 @@
 # 匿名访问实测（无 token、无浏览器登录态，Invoke-WebRequest 默认 UA）
-# 时间：2026-12-13T11:21:01+08:00（对已发布的最终提交复测）
+# 时间：2026-12-13T11:49:26+08:00（对远端 main 终态复测）
 # 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
 
-ALL | 仓库页匿名可读 | 200 | 200（264407 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding
-ALL | README.md 匿名可读 | 200 | 200（249069 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/README.md
-ALL | docs/sop-exceptions.md 匿名可读 | 200 | 200（208462 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/sop-exceptions.md
-ALL | docs/sop-metrics.md 匿名可读 | 200 | 200（202892 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/sop-metrics.md
-ALL | docs/checks/ac-states.log 匿名可读 | 200 | 200（181254 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/checks/ac-states.log
-ALL | docs/checks/anon-check.log 匿名可读 | 200 | 200（179470 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/checks/anon-check.log
-ALL | sop-tables.docx 匿名可读 | 200 | 200（166414 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/sop-tables.docx
-ALL | 源码 tar.gz 匿名可下载 | 200 | 200 | codeload tar.gz refs/heads/main
-ALL | 仓库可见性 | public | visibility=public，private=false | api.github.com/repos/liaoyuqing/clawhunt-2659-sop-onboarding
-ALL | 队列匿名校验 | anon_ok=true | anon_ok=true | repo-queue 请求 rq-mxl9ug0x-px081d（created=false）
+ALL | 仓库首页匿名可读 | 200 | 200（266050 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding
+ALL | README.md 匿名可读 | 200 | 200（251767 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/README.md
+ALL | docs/sop-metrics.md 匿名可读 | 200 | 200（202976 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/docs/sop-metrics.md
+ALL | evidence/logs/check_metrics.log 匿名可读 | 200 | 200（178524 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/evidence/logs/check_metrics.log
+ALL | evidence/logs/run_all.log 匿名可读 | 200 | 200（182760 字节） | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/evidence/logs/run_all.log
+ALL | 复算引用指向的日志存在 | check_metrics.log | 存在，且正文与 docs/sop-metrics.md 均已改为引用它 | https://github.com/liaoyuqing/clawhunt-2659-sop-onboarding/blob/main/evidence/logs/check_metrics.log
+ALL | 队列匿名校验 | anon_ok=true | anon_ok=true | repo-queue 请求 rq-mxlazsx8-9lev3q（created=false）
